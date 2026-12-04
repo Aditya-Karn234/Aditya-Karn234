@@ -10,6 +10,16 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 
 ---
 
+### Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aditya-Karn234/Aditya-Karn234/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Aditya-Karn234/Aditya-Karn234/output/github-snake.svg" />
+  <img alt="Contribution graph animation" src="https://raw.githubusercontent.com/Aditya-Karn234/Aditya-Karn234/output/github-snake.svg" />
+</picture>
+
+---
+
 ### Stack
 
 | | |
