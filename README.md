@@ -4,7 +4,7 @@
 
 Final-year Computer Science student at BIT Mesra (Class of 2027). I work on backend systems, LLM applications and data pipelines, with a focus on reliability: failure testing, measured performance and systems that recover cleanly.
 
-- Author of **PeerPayload**, an open-source peer-to-peer file transfer app (400+ downloads in its first two weeks)
+- Author of **PeerPayload**, an open-source peer-to-peer file transfer app (400+ downloads across Windows, Android and Linux)
 - Currently building agentic retrieval systems with LangGraph, RAG and MCP
 - Research Intern, Dept. of CSE, BIT Mesra (May–Jul 2026): object detection for coal conveyor safety
 
@@ -25,11 +25,6 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 ### Recent Activity
 
 <!--START_SECTION:activity-->
-- `28 Nov 2026` Pushed to [Aditya-Karn234/MicroLand-Hack](https://github.com/Aditya-Karn234/MicroLand-Hack)
-- `26 Nov 2026` Pushed to [Aditya-Karn234/air-altura](https://github.com/Aditya-Karn234/air-altura)
-- `17 Nov 2026` Pushed to [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
-- `17 Nov 2026` Pushed to [Aditya-Karn234/winget-pkgs](https://github.com/Aditya-Karn234/winget-pkgs)
-- `17 Nov 2026` Opened PR [#482166](https://github.com/microsoft/winget-pkgs/pull/482166) in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
 <!--END_SECTION:activity-->
 
 ---
@@ -50,7 +45,7 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 ### Selected Work
 
 **[PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)**: Peer-to-peer file transfer
-Electron desktop and Android clients; 400+ downloads in the first two weeks.
+Windows, Linux and Android clients; 400+ downloads across platforms.
 
 ![Stars](https://img.shields.io/github/stars/Aditya-Karn234/PeerPayload?style=flat-square&color=555) ![Downloads](https://img.shields.io/github/downloads/Aditya-Karn234/PeerPayload/total?style=flat-square&color=555) ![Last commit](https://img.shields.io/github/last-commit/Aditya-Karn234/PeerPayload?style=flat-square&color=555)
 - C++17 transfer engine over TCP + TLS; file bytes never pass through the server
