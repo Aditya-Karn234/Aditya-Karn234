@@ -1,49 +1,73 @@
-# Aditya Karn
+## Aditya Karn
 
-### Computer Science Student @ BIT Mesra '27
-### Software / Backend Engineering
+Final-year Computer Science student at BIT Mesra (Class of 2027). I work on backend systems, LLM applications and data pipelines, with a focus on reliability: failure testing, measured performance and systems that recover cleanly.
 
-I build backend systems, REST APIs, data pipelines, and full-stack applications.
+- Author of **PeerPayload**, an open-source peer-to-peer file transfer app (400+ downloads in its first two weeks)
+- Currently building agentic retrieval systems with LangGraph, RAG and MCP
+- Research Intern, Dept. of CSE, BIT Mesra (May–Jul 2026): object detection for coal conveyor safety
 
-My current focus is on backend engineering and data-oriented systems, with an emphasis on API design, databases, system architecture, data processing, and reliable software.
+[Email](mailto:adityakarn2810@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aditya-karn2810/)
 
-## Tech
+---
 
-**Languages**  
-Python · JavaScript · SQL · C++
+### Stack
 
-**Backend**  
-Node.js · Express.js · REST APIs
+| | |
+|---|---|
+| **Languages** | Python, JavaScript, SQL, C++, Bash |
+| **Backend** | Node.js, Express.js, FastAPI, REST APIs, Microservices, RabbitMQ, WebSockets |
+| **LLM / AI** | LangGraph, RAG, Hybrid Search, MCP, LLM Evaluation |
+| **Data / ML** | Pandas, NumPy, scikit-learn, CatBoost, SHAP, YOLO11, Power BI, Tableau |
+| **Databases** | PostgreSQL, MySQL, Redis, SQLite, Qdrant, MongoDB |
+| **Infra / Tools** | Docker, Linux, Git, AWS, React.js, Next.js, Electron |
 
-**Databases**  
-PostgreSQL · MySQL · MongoDB · Redis
+---
 
-**Systems & Infrastructure**  
-Docker · Linux · Git · RabbitMQ
+### Selected Work
 
-**Data**  
-ETL · Data Processing · SQL Analytics
+**[PeerPayload](https://github.com/Aditya-Karn234/Peer-Payload)**: Peer-to-peer file transfer
+Electron desktop and Android clients; 400+ downloads in the first two weeks.
+- C++17 transfer engine over TCP + TLS; file bytes never pass through the server
+- Per-chunk SHA-256 verification with resumable transfers from the last verified chunk
+- 4-thread sliding-window pipeline: 13–16× higher throughput at 50 ms latency (200 MiB: 201 s → 12.8 s)
+- 48-test suite against real binaries, with a fault-injection proxy that drops connections and corrupts bytes
 
-## Featured Projects
+`C++17` `OpenSSL` `Node.js` `PostgreSQL` `Electron` `Android`
 
+**Financial Research Assistant**: Agentic RAG over SEC filings
+- Hybrid retrieval (Voyage Finance embeddings + BM25 in Qdrant, with reranking) over 84 filings
+- Retrieval on 150 FinanceBench questions improved from 67% to 97%
+- LangGraph workflows with question decomposition, evidence grading and grounding-based answer revision
+- JWT auth with role-based retrieval filters, prompt-injection screening, and search exposed as an MCP server
 
+`Python` `FastAPI` `LangGraph` `Qdrant` `PostgreSQL` `MCP` `Docker`
 
-### Air Altura
-Full-stack airline booking system using Node.js microservices, Redis, RabbitMQ, MySQL, and Docker.
+**Namma AI**: Traffic intelligence platform for Bengaluru
+- CatBoost models trained on 8,171 incidents predict road-closure probability and incident priority
+- Per-prediction SHAP explanations; DBSCAN hotspot detection on live incidents
+- LLM-generated advisories in regional languages, with WebSocket push and role-based access
 
-### PeerPayload
-Peer-to-peer file transfer system combining a Node.js control plane with a C++ transfer engine.
+`Python` `CatBoost` `SHAP` `FastAPI` `PostgreSQL` `Next.js`
 
-### StudySync
-AI-powered learning platform using RAG, vector search, Node.js, and MongoDB.
+**[Air Altura](https://github.com/Aditya-Karn234/air-altura)**: Microservices airline booking platform
+- Search, booking and notification services behind an API gateway, running as Docker containers
+- Payment idempotency: concurrent duplicate payments produce exactly one charge
+- Request-ID tracing across services and RabbitMQ headers; Bash diagnostic tooling
 
-### Tender Intelligence Platform
-Government tender intelligence platform built around a Python data-ingestion pipeline, PostgreSQL database, Express REST API, and React dashboard.
+`Node.js` `Express` `MySQL` `Redis` `RabbitMQ` `Docker`
 
-## Currently Interested In
+**[Northwind Business Analytics](https://github.com/Aditya-Karn234/SQL-EDA-Northwind-)**: SQL data cleaning and EDA
+- SQL-only analysis of a 609K-row order database ($448M revenue)
+- Window-function leaderboards, month-over-month growth, churn- and stockout-risk queries
 
-Software Engineering · Backend Engineering · Data Engineering
+`SQL` `SQLite`
 
-## Connect
+**[Coal Conveyor Foreign-Object Detection](https://github.com/Aditya-Karn234/Automated-Coal-Conveyor-Material-Detection)**: Research
+- Context-aware Copy-Paste augmentation grew rare-class training instances by 1,709%
+- YOLO11 ensemble with class-wise Weighted Boxes Fusion: 0.781 mAP50, +42% on the foreign-object class
 
-[LinkedIn](https://www.linkedin.com/in/aditya-karn2810/)
+`Python` `YOLO11` `Computer Vision`
+
+**[StudySync](https://github.com/Aditya-Karn234/StudySync)**: RAG-based learning assistant with vector search
+
+`Node.js` `MongoDB` `RAG`
