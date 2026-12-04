@@ -35,29 +35,39 @@ jobs:
 
           lines, seen = [], set()
           for e in events:
-              repo, p, kind = e["repo"]["name"], e["payload"], e["type"]
-              if repo == f"{user}/{user}":          # skip README-only commits
-                  continue
-              text = None
-              if kind == "PushEvent":
-                  n = p.get("size") or len(p.get("commits", [])) or 1
-                  text = f"Pushed {n} commit{'s' if n > 1 else ''} to {repo_link(repo)}"
-              elif kind == "CreateEvent" and p.get("ref_type") == "repository":
-                  text = f"Created repository {repo_link(repo)}"
-              elif kind == "PullRequestEvent":
-                  pr = p["pull_request"]
-                  if p["action"] == "opened":
-                      text = f"Opened PR [#{pr['number']}]({pr['html_url']}) in {repo_link(repo)}"
-                  elif p["action"] == "closed" and pr.get("merged"):
-                      text = f"Merged PR [#{pr['number']}]({pr['html_url']}) in {repo_link(repo)}"
-              elif kind == "ReleaseEvent" and p.get("action") == "published":
-                  r = p["release"]
-                  text = f"Released [{r['tag_name']}]({r['html_url']}) of {repo_link(repo)}"
-              if not text or text in seen:
-                  continue
-              seen.add(text)
-              date = datetime.strptime(e["created_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%d %b %Y")
-              lines.append(f"- `{date}` {text}")
+              try:
+                  repo = (e.get("repo") or {}).get("name", "")
+                  p, kind = e.get("payload") or {}, e.get("type")
+                  if not repo or repo == f"{user}/{user}":      # skip profile README commits
+                      continue
+                  text = None
+                  if kind == "PushEvent":
+                      n = p.get("size") or len(p.get("commits") or [])
+                      text = (f"Pushed {n} commit{'s' if n > 1 else ''} to {repo_link(repo)}"
+                              if n else f"Pushed to {repo_link(repo)}")
+                  elif kind == "CreateEvent" and p.get("ref_type") == "repository":
+                      text = f"Created repository {repo_link(repo)}"
+                  elif kind == "PullRequestEvent":
+                      pr = p.get("pull_request") or {}
+                      num = pr.get("number") or p.get("number")
+                      url = pr.get("html_url") or f"https://github.com/{repo}/pull/{num}"
+                      if num and p.get("action") == "opened":
+                          text = f"Opened PR [#{num}]({url}) in {repo_link(repo)}"
+                      elif num and p.get("action") == "closed" and pr.get("merged"):
+                          text = f"Merged PR [#{num}]({url}) in {repo_link(repo)}"
+                  elif kind == "ReleaseEvent":
+                      r = p.get("release") or {}
+                      tag = r.get("tag_name")
+                      if tag:
+                          url = r.get("html_url") or f"https://github.com/{repo}/releases/tag/{tag}"
+                          text = f"Released [{tag}]({url}) of {repo_link(repo)}"
+                  if not text or text in seen:
+                      continue
+                  seen.add(text)
+                  date = datetime.strptime(e["created_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%d %b %Y")
+                  lines.append(f"- `{date}` {text}")
+              except Exception as err:
+                  print(f"skipped event {e.get('id')}: {err!r}")
               if len(lines) == 5:
                   break
 
