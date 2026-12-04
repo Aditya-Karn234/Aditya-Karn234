@@ -30,6 +30,17 @@ jobs:
                        "Accept": "application/vnd.github+json"})
           events = json.load(urllib.request.urlopen(req))
 
+          # names of the user's own forks, so pushes to them are skipped
+          forks = set()
+          try:
+              rreq = urllib.request.Request(
+                  f"https://api.github.com/users/{user}/repos?per_page=100&type=owner",
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                           "Accept": "application/vnd.github+json"})
+              forks = {r["full_name"] for r in json.load(urllib.request.urlopen(rreq)) if r.get("fork")}
+          except Exception as err:
+              print(f"could not list repos: {err!r}")
+
           def repo_link(name):
               return f"[{name}](https://github.com/{name})"
 
@@ -38,7 +49,7 @@ jobs:
               try:
                   repo = (e.get("repo") or {}).get("name", "")
                   p, kind = e.get("payload") or {}, e.get("type")
-                  if not repo or repo == f"{user}/{user}":      # skip profile README commits
+                  if not repo or repo == f"{user}/{user}" or repo in forks:   # skip profile README and forks
                       continue
                   text = None
                   if kind == "PushEvent":
