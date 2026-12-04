@@ -25,6 +25,10 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 ### Recent Activity
 
 <!--START_SECTION:activity-->
+1. 🗣 Commented on [#482166](https://github.com/microsoft/winget-pkgs/pull/482166#issuecomment-6945548542) in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
+2. 💪 Opened PR [#482166](https://github.com/microsoft/winget-pkgs/pull/482166) in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
+3. 🗣 Commented on [#5](https://github.com/Aditya-Karn234/PeerPayload/pull/5#issuecomment-6779794261) in [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
+4. ❌ Closed PR [#5](https://github.com/Aditya-Karn234/PeerPayload/pull/5) in [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
 <!--END_SECTION:activity-->
 
 ---
