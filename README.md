@@ -25,6 +25,11 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 ### Recent Activity
 
 <!--START_SECTION:activity-->
+- `28 Nov 2026` Pushed to [Aditya-Karn234/MicroLand-Hack](https://github.com/Aditya-Karn234/MicroLand-Hack)
+- `26 Nov 2026` Pushed to [Aditya-Karn234/air-altura](https://github.com/Aditya-Karn234/air-altura)
+- `17 Nov 2026` Pushed to [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
+- `17 Nov 2026` Opened PR [#482166](https://github.com/microsoft/winget-pkgs/pull/482166) in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
+- `12 Nov 2026` Pushed to [saminadamn/munim-ai-paypal-hackathon](https://github.com/saminadamn/munim-ai-paypal-hackathon)
 <!--END_SECTION:activity-->
 
 ---
