@@ -1,5 +1,7 @@
 ## Aditya Karn
 
+<a href="https://github.com/Aditya-Karn234"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=3000&pause=1200&color=8B949E&vCenter=true&width=520&height=30&lines=Backend+systems+%C2%B7+LLM+applications+%C2%B7+Data+pipelines;Building+agentic+RAG+with+LangGraph+and+MCP;Reliability%3A+failure+testing+and+measured+performance" alt="Backend systems, LLM applications, data pipelines" /></a>
+
 Final-year Computer Science student at BIT Mesra (Class of 2027). I work on backend systems, LLM applications and data pipelines, with a focus on reliability: failure testing, measured performance and systems that recover cleanly.
 
 - Author of **PeerPayload**, an open-source peer-to-peer file transfer app (400+ downloads in its first two weeks)
@@ -20,6 +22,13 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 
 ---
 
+### Recent Activity
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
+---
+
 ### Stack
 
 | | |
@@ -37,6 +46,8 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 
 **[PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)**: Peer-to-peer file transfer
 Electron desktop and Android clients; 400+ downloads in the first two weeks.
+
+![Stars](https://img.shields.io/github/stars/Aditya-Karn234/PeerPayload?style=flat-square&color=555) ![Downloads](https://img.shields.io/github/downloads/Aditya-Karn234/PeerPayload/total?style=flat-square&color=555) ![Last commit](https://img.shields.io/github/last-commit/Aditya-Karn234/PeerPayload?style=flat-square&color=555)
 - C++17 transfer engine over TCP + TLS; file bytes never pass through the server
 - Per-chunk SHA-256 verification with resumable transfers from the last verified chunk
 - 4-thread sliding-window pipeline: 13–16× higher throughput at 50 ms latency (200 MiB: 201 s → 12.8 s)
