@@ -35,7 +35,7 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 
 ### Selected Work
 
-**[PeerPayload](https://github.com/Aditya-Karn234/Peer-Payload)**: Peer-to-peer file transfer
+**[PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)**: Peer-to-peer file transfer
 Electron desktop and Android clients; 400+ downloads in the first two weeks.
 - C++17 transfer engine over TCP + TLS; file bytes never pass through the server
 - Per-chunk SHA-256 verification with resumable transfers from the last verified chunk
@@ -44,7 +44,7 @@ Electron desktop and Android clients; 400+ downloads in the first two weeks.
 
 `C++17` `OpenSSL` `Node.js` `PostgreSQL` `Electron` `Android`
 
-**Financial Research Assistant**: Agentic RAG over SEC filings
+**[Financial Research Assistant](https://github.com/Aditya-Karn234/Financial-Research-Assistant)**: Agentic RAG over SEC filings
 - Hybrid retrieval (Voyage Finance embeddings + BM25 in Qdrant, with reranking) over 84 filings
 - Retrieval on 150 FinanceBench questions improved from 67% to 97%
 - LangGraph workflows with question decomposition, evidence grading and grounding-based answer revision
