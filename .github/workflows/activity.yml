@@ -13,10 +13,66 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Write latest GitHub activity into README
-        uses: jamesgeorge007/github-activity-readme@master
+
+      - name: Write latest activity into README
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          MAX_LINES: 5
-          COMMIT_MSG: "chore: update recent activity"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from datetime import datetime
+
+          user = os.environ["USER"]
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{user}/events/public?per_page=100",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                       "Accept": "application/vnd.github+json"})
+          events = json.load(urllib.request.urlopen(req))
+
+          def repo_link(name):
+              return f"[{name}](https://github.com/{name})"
+
+          lines, seen = [], set()
+          for e in events:
+              repo, p, kind = e["repo"]["name"], e["payload"], e["type"]
+              if repo == f"{user}/{user}":          # skip README-only commits
+                  continue
+              text = None
+              if kind == "PushEvent":
+                  n = p.get("size") or len(p.get("commits", [])) or 1
+                  text = f"Pushed {n} commit{'s' if n > 1 else ''} to {repo_link(repo)}"
+              elif kind == "CreateEvent" and p.get("ref_type") == "repository":
+                  text = f"Created repository {repo_link(repo)}"
+              elif kind == "PullRequestEvent":
+                  pr = p["pull_request"]
+                  if p["action"] == "opened":
+                      text = f"Opened PR [#{pr['number']}]({pr['html_url']}) in {repo_link(repo)}"
+                  elif p["action"] == "closed" and pr.get("merged"):
+                      text = f"Merged PR [#{pr['number']}]({pr['html_url']}) in {repo_link(repo)}"
+              elif kind == "ReleaseEvent" and p.get("action") == "published":
+                  r = p["release"]
+                  text = f"Released [{r['tag_name']}]({r['html_url']}) of {repo_link(repo)}"
+              if not text or text in seen:
+                  continue
+              seen.add(text)
+              date = datetime.strptime(e["created_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%d %b %Y")
+              lines.append(f"- `{date}` {text}")
+              if len(lines) == 5:
+                  break
+
+          block = "\n".join(lines) if lines else "- No recent public activity"
+          path = "README.md"
+          readme = open(path).read()
+          new = re.sub(r"(<!--START_SECTION:activity-->).*?(<!--END_SECTION:activity-->)",
+                       lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", readme, flags=re.S)
+          if new != readme:
+              open(path, "w").write(new)
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "chore: update recent activity" && git push
