@@ -25,11 +25,11 @@ Final-year Computer Science student at BIT Mesra (Class of 2027). I work on back
 ### Recent Activity
 
 <!--START_SECTION:activity-->
+- `09 Dec 2026` Pushed to [Aditya-Karn234/glyph-studio](https://github.com/Aditya-Karn234/glyph-studio)
 - `05 Dec 2026` Pushed to [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
 - `05 Dec 2026` Pushed to [Aditya-Karn234/scoop-peerpayload](https://github.com/Aditya-Karn234/scoop-peerpayload)
 - `05 Dec 2026` Opened PR [#12](https://github.com/Aditya-Karn234/PeerPayload/pull/12) in [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
 - `05 Dec 2026` Opened PR [#11](https://github.com/Aditya-Karn234/PeerPayload/pull/11) in [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
-- `05 Dec 2026` Opened PR [#10](https://github.com/Aditya-Karn234/PeerPayload/pull/10) in [Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload)
 <!--END_SECTION:activity-->
 
 ---
